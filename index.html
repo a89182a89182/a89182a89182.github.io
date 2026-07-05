@@ -5,32 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORE 夢幻球隊預測</title>
 <style>
-body{font-family:'Microsoft JhengHei',sans-serif;background:#f7f7fb;color:#222;max-width:720px;margin:40px auto;padding:0 16px}
+body{font-family:'Microsoft JhengHei',sans-serif;background:#f7f7fb;color:#222;max-width:760px;margin:30px auto;padding:0 16px}
 h1{color:#1a3c6e}
+h2{color:#1a3c6e;border-bottom:2px solid #1a3c6e;padding-bottom:4px;margin-top:36px}
 .note{color:#666;font-size:14px}
-.btn{display:block;background:#fff;border:2px solid #1a3c6e;border-radius:10px;padding:16px 20px;margin:12px 0;font-size:20px;color:#1a3c6e;text-decoration:none;font-weight:bold}
+.btn{display:block;background:#fff;border:2px solid #1a3c6e;border-radius:10px;padding:14px 20px;margin:10px 0;font-size:19px;color:#1a3c6e;text-decoration:none;font-weight:bold}
 .btn:hover{background:#1a3c6e;color:#fff}
-.btn.latest{background:#1a3c6e;color:#fff;font-size:24px}
+.btn.latest{background:#1a3c6e;color:#fff;font-size:22px}
 .btn.latest:hover{background:#0f2a52}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px 18px;margin:14px 0}
+.card h3{margin:2px 0 10px;color:#1a3c6e;font-size:17px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{border-bottom:1px solid #eee;padding:6px 8px}
+td:first-child{color:#555;width:45%}
+td:last-child{font-weight:bold}
+.hit{color:#0a7d32}
 </style>
 </head>
 <body>
-<h1>ORE 菜鳥出頭天 — 夢幻球隊預測</h1>
-<p class="note">每週日 20:15 自動更新。選擇要看的球季:</p>
+<h1>⚾ ORE 菜鳥出頭天 — 夢幻球隊預測</h1>
+<p class="note">每週日 20:15 自動更新 | 提交時間:週日 20:00 ~ 週一 20:00</p>
+
+<h2>選擇球季</h2>
 <div id="list">載入中...</div>
+
+<h2>預測成績單(猜得準不準)</h2>
+<div id="acc">載入中...</div>
+
 <script src="seasons.js"></script>
+<script src="accuracy.js"></script>
 <script>
 var el=document.getElementById('list');
 if(typeof SEASONS!=='undefined'&&SEASONS.length){
   SEASONS.sort(function(a,b){return b-a});
-  var html='';
-  html+='<a class="btn latest" href="s'+SEASONS[0]+'.html">第 '+SEASONS[0]+' 季(最新)</a>';
+  var html='<a class="btn latest" href="s'+SEASONS[0]+'.html">第 '+SEASONS[0]+' 季(最新)→</a>';
   for(var i=1;i<SEASONS.length;i++){
-    html+='<a class="btn" href="s'+SEASONS[i]+'.html">第 '+SEASONS[i]+' 季</a>';
+    html+='<a class="btn" href="s'+SEASONS[i]+'.html">第 '+SEASONS[i]+' 季 →</a>';
   }
   el.innerHTML=html;
 }else{
   el.innerHTML='<p>尚無預測資料</p>';
+}
+var ac=document.getElementById('acc');
+if(typeof ACCURACY!=='undefined'&&ACCURACY.length){
+  var h='';
+  for(var i=0;i<ACCURACY.length;i++){
+    var e=ACCURACY[i];
+    h+='<div class="card"><h3>'+e.title+'</h3><table>';
+    for(var j=0;j<e.rows.length;j++){
+      var v=e.rows[j][1];
+      var cls=(v.indexOf('✓')>=0||v.indexOf('第 1 名')>=0||v.indexOf('全對')>=0)?' class="hit"':'';
+      h+='<tr><td>'+e.rows[j][0]+'</td><td'+cls+'>'+v+'</td></tr>';
+    }
+    h+='</table></div>';
+  }
+  ac.innerHTML=h;
+}else{
+  ac.innerHTML='<p>尚無資料</p>';
 }
 </script>
 </body>
